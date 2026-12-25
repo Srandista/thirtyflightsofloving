@@ -4,11 +4,27 @@ on: [push, pull_request]
 
 jobs:
   linux:
-    name: Steam Linux Runtime
-    runs-on: ubuntu-latest
+    name: Ubuntu 24.04
+    runs-on: ubuntu-24.04
     container:
-      image: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
+      image: ubuntu:24.04
     steps:
+    - name: Install build dependencies
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+          git \
+          ca-certificates \
+          libogg-dev \
+          libvorbis-dev \
+          zlib1g-dev \
+          libsdl2-dev \
+          libglu1-mesa-dev \
+          libjpeg-dev \
+          libpng-dev \
+          build-essential \
+          binutils
+        
     - uses: actions/checkout@v4
       with:
         submodules: true
@@ -34,15 +50,31 @@ jobs:
           tfol/baseq2/kmq2gamex64.so
 
   linux-it:
-    name: Steam Linux Runtime (IT)
-    runs-on: ubuntu-latest
+    name: Ubuntu 24.04 (IT)
+    runs-on: ubuntu-24.04
     container:
-      image: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
+      image: ubuntu:24.04
     steps:
+    - name: Install build dependencies
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+          git \
+          ca-certificates \
+          libogg-dev \
+          libvorbis-dev \
+          zlib1g-dev \
+          libsdl2-dev \
+          libglu1-mesa-dev \
+          libjpeg-dev \
+          libpng-dev \
+          build-essential \
+          binutils
+        
     - uses: actions/checkout@v4
       with:
         submodules: true
-
+    
     - name: Build Engine
       run: |
         CFLAGS="-DIDLETHUMBS" make release -j$(nproc)
@@ -62,32 +94,3 @@ jobs:
         path: |
           tfol/tfol
           tfol/baseq2/kmq2gamex64.so
-
-  macos:
-    name: macOS
-    runs-on: macos-15-intel
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: true
-
-    - name: Install dependencies
-      run: brew install sdl2 jpeg libpng libvorbis
-
-    - name: Build Engine
-      run: |
-        make release -j$(nproc)
-
-    - name: Build Game
-      run: |
-        cd tfol
-        make
-        ../fixupMac.sh
-
-    - name: Archive build result
-      uses: actions/upload-artifact@v4
-      with:
-        name: tfol-osx
-        path: |
-          tfol/tfol
-          tfol/baseq2/kmq2gamex64.dylib
