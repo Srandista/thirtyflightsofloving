@@ -4,10 +4,10 @@ on: [push, pull_request]
 
 jobs:
   linux:
-    name: Ubuntu 24.04
-    runs-on: ubuntu-24.04
+    name: Ubuntu 26.04
+    runs-on: ubuntu-26.04
     container:
-      image: ubuntu:24.04
+      image: ubuntu:26.04
     steps:
     - name: Install build dependencies
       run: |
@@ -50,10 +50,10 @@ jobs:
           tfol/baseq2/kmq2gamex64.so
 
   linux-it:
-    name: Ubuntu 24.04 (IT)
-    runs-on: ubuntu-24.04
+    name: Ubuntu 26.04 (IT)
+    runs-on: ubuntu-26.04
     container:
-      image: ubuntu:24.04
+      image: ubuntu:26.04
     steps:
     - name: Install build dependencies
       run: |
